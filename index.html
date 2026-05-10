@@ -1,0 +1,1857 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RevForge Global — Elite AI-Powered Windows Software</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Bebas+Neue&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --gold-dim: rgba(201,168,76,0.15);
+    --black: #060608;
+    --black2: #0A0B0F;
+    --black3: #0F1118;
+    --white: #F0EDE6;
+    --grey: #4A4A5A;
+    --grey2: #2A2A38;
+    --green: #00E87A;
+    --blue: #4A6EFF;
+    --ai-purple: #7C5CBF;
+    --ai-purple-glow: rgba(124,92,191,0.25);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* CURSOR */
+  .cursor {
+    position: fixed; width: 8px; height: 8px;
+    background: var(--gold); border-radius: 50%;
+    pointer-events: none; z-index: 9999;
+    transform: translate(-50%, -50%); transition: transform 0.1s;
+  }
+  .cursor-ring {
+    position: fixed; width: 36px; height: 36px;
+    border: 1px solid rgba(201,168,76,0.5); border-radius: 50%;
+    pointer-events: none; z-index: 9998;
+    transform: translate(-50%, -50%); transition: all 0.15s ease;
+  }
+
+  /* PROGRESS BAR */
+  .progress-bar {
+    position: fixed; top: 0; left: 0; height: 2px;
+    background: var(--gold); z-index: 1000; transition: width 0.1s linear;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 24px 60px;
+    display: flex; justify-content: space-between; align-items: center;
+    background: linear-gradient(to bottom, rgba(6,6,8,0.97), transparent);
+    backdrop-filter: blur(4px);
+    border-bottom: 1px solid rgba(42,42,56,0.4);
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', 'Arial Black', Impact, sans-serif; font-size: 28px;
+    letter-spacing: 0.12em; color: var(--white); text-decoration: none;
+  }
+  .nav-logo span { color: var(--gold); }
+  .nav-links { display: flex; gap: 44px; list-style: none; }
+  .nav-links a {
+    font-family: 'DM Mono', 'Courier New', Courier, monospace; font-size: 11px;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--grey); text-decoration: none; transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-right { display: flex; gap: 16px; align-items: center; }
+  .nav-social-links { display: flex; gap: 14px; align-items: center; }
+  .nav-social-links a {
+    color: var(--grey); text-decoration: none; transition: color 0.3s;
+    display: flex; align-items: center;
+  }
+  .nav-social-links a:hover { color: var(--gold); }
+  .nav-cta {
+    font-family: 'DM Mono', 'Courier New', Courier, monospace; font-size: 11px;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--black); background: var(--gold);
+    padding: 12px 28px; text-decoration: none; transition: all 0.3s;
+    white-space: nowrap;
+  }
+  .nav-cta:hover { background: var(--gold-light); }
+
+  /* HERO */
+  .hero {
+    height: 100vh; position: relative;
+    display: flex; flex-direction: column;
+    justify-content: flex-end; padding: 0 60px 80px; overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background-image: url('https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=1800&q=90');
+    background-size: cover; background-position: center;
+    filter: brightness(0.15) saturate(0.3); transform: scale(1.05);
+    animation: heroZoom 20s ease-in-out infinite alternate;
+  }
+  @keyframes heroZoom {
+    from { transform: scale(1.05); }
+    to   { transform: scale(1.12); }
+  }
+  .hero-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(6,6,8,0.85) 0%, transparent 60%, rgba(201,168,76,0.04) 100%);
+  }
+  .hero-grain {
+    position: absolute; inset: 0; opacity: 0.04;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  }
+  .hero-ai-glow {
+    position: absolute; bottom: -100px; right: -100px;
+    width: 600px; height: 600px;
+    background: radial-gradient(ellipse, rgba(124,92,191,0.12), transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-eyebrow {
+    position: relative; font-family: 'DM Mono', 'Courier New', Courier, monospace; font-size: 10px;
+    letter-spacing: 0.35em; text-transform: uppercase; color: var(--gold);
+    margin-bottom: 20px; display: flex; align-items: center; gap: 16px;
+  }
+  .hero-eyebrow::before {
+    content: ''; display: block; width: 40px; height: 1px; background: var(--gold);
+  }
+  .hero-title {
+    position: relative; font-family: 'Bebas Neue', 'Arial Black', Impact, sans-serif;
+    font-size: clamp(72px, 10vw, 140px); line-height: 0.9;
+    letter-spacing: 0.02em; color: var(--white); margin-bottom: 36px;
+  }
+  .hero-title .accent { color: var(--gold); }
+  .hero-sub {
+    position: relative; font-size: 20px; font-weight: 300; font-style: italic;
+    color: rgba(240,237,230,0.5); max-width: 560px; line-height: 1.6; margin-bottom: 52px;
+  }
+  .hero-actions { position: relative; display: flex; gap: 24px; align-items: center; }
+
+  .btn-primary {
+    font-family: 'DM Mono', 'Courier New', Courier, monospace; font-size: 12px;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--black); background: var(--gold);
+    padding: 18px 44px; text-decoration: none; display: inline-block;
+    transition: all 0.3s; position: relative; overflow: hidden;
+  }
+  .btn-primary::after {
+    content: ''; position: absolute; inset: 0;
+    background: var(--gold-light); transform: translateX(-100%); transition: transform 0.3s ease;
+  }
+  .btn-primary:hover::after { transform: translateX(0); }
+  .btn-primary span { position: relative; z-index: 1; }
+
+  .btn-ghost {
+    font-family: 'DM Mono', 'Courier New', Courier, monospace; font-size: 12px;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: rgba(240,237,230,0.5); text-decoration: none;
+    display: flex; align-items: center; gap: 10px; transition: color 0.3s;
+  }
+  .btn-ghost:hover { color: var(--gold); }
+  .btn-ghost svg { transition: transform 0.3s; }
+  .btn-ghost:hover svg { transform: translateX(4px); }
+
+  .hero-stats {
+    position: absolute; right: 60px; top: 50%; transform: translateY(-50%);
+    display: flex; flex-direction: column; gap: 40px;
+  }
+  .hero-stat-num {
+    font-family: 'Bebas Neue', 'Arial Black', Impact, sans-serif; font-size: 42px;
+    color: var(--gold); line-height: 1;
+  }
+  .hero-stat-label {
+    font-family: 'DM Mono', 'Courier New', Courier, monospace; font-size: 9px;
+    letter-spacing: 0.2em; text-transform: uppercase; color: var(--grey); margin-top: 4px;
+  }
+  .hero-stat-divider { width: 1px; height: 30px; background: var(--grey2); margin: 0 auto; }
+
+  .hero-scroll {
+    position: absolute; right: 60px; bottom: 80px;
+    writing-mode: vertical-rl; font-family: 'DM Mono', 'Courier New', Courier, monospace;
+    font-size: 9px; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--grey); display: flex; align-items: center; gap: 16px;
+  }
+  .hero-scroll::after {
+    content: ''; display: block; width: 1px; height: 60px;
+    background: linear-gradient(to bottom, var(--grey), transparent);
+    animation: scrollLine 2s ease-in-out infinite;
+  }
+  @keyframes scrollLine {
+    0%, 100% { opacity: 0.3; transform: scaleY(1); }
+    50%       { opacity: 1;   transform: scaleY(0.7); }
+  }
+
+  /* MARQUEE */
+  .marquee-section {
+    border-top: 1px solid var(--grey2); border-bottom: 1px solid var(--grey2);
+    padding: 18px 0; overflow: hidden; background: var(--black2);
+  }
+  .marquee-track {
+    display: flex; gap: 0;
+    animation: marquee 30s linear infinite; white-space: nowrap;
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+  .marquee-item {
+    font-family: 'DM Mono', 'Courier New', Courier, monospace; font-size: 10px;
+    letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--grey); padding: 0 40px;
+    display: flex; align-items: center; gap: 40px; flex-shrink: 0;
+  }
+  .marquee-dot { width: 4px; height: 4px; background: var(--gold); border-radius: 50%; flex-shrink: 0; }
+
+  /* SECTIONS */
+  section { padding: 140px 60px; }
+  .section-label {
+    font-family: 'DM Mono', 'Courier New', Courier, monospace; font-size: 10px;
+    letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 20px;
+    display: flex; align-items: center; gap: 16px;
+  }
+  .section-label::before {
+    content: ''; display: block; width: 30px; height: 1px; background: var(--gold);
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+    font-size: clamp(40px, 5vw, 72px); font-weight: 300;
+    line-height: 1.1; color: var(--white); margin-bottom: 24px;
+  }
+  .section-title em { font-style: italic; color: var(--gold); }
+
+  /* ===================== FEATURED PRODUCT: IDE V15 ===================== */
+  .ide-hero {
+    background: var(--black2); padding: 0; position: relative; overflow: hidden;
+  }
+  .ide-hero-inner {
+    padding: 120px 60px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+    position: relative; z-index: 1;
+  }
+  .ide-hero-glow {
+    position: absolute; top: -200px; right: -200px;
+    width: 700px; height: 700px;
+    background: radial-gradient(ellipse, rgba(124,92,191,0.15), transparent 65%);
+    pointer-events: none;
+  }
+  .ide-hero-glow2 {
+    position: absolute; bottom: -200px; left: -100px;
+    width: 500px; height: 500px;
+    background: radial-gradient(ellipse, rgba(201,168,76,0.06), transparent 65%);
+    pointer-events: none;
+  }
+
+  .ide-badge-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 28px; }
+  .ide-badge {
+    font-family: 'DM Mono', 'Courier New', Courier, monospace; font-size: 9px;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    padding: 6px 14px;
+    border: 1px solid rgba(201,168,76,0.3);
+    color: var(--gold);
+  }
+  .ide-badge.ai {
+    background: rgba(124,92,191,0.15);
+    border-color: rgba(124,92,191,0.5);
+    color: #A98FE8;
+  }
+  .ide-badge.live {
+    background: rgba(0,232,122,0.08);
+    border-color: rgba(0,232,122,0.4);
+    color: var(--green);
+    display: flex; align-items: center; gap: 6px;
+  }
+  .ide-badge.live::before {
+    content: ''; width: 5px; height: 5px; background: var(--green);
+    border-radius: 50%; animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(0,232,122,0.4); }
+    50%       { opacity: 0.8; box-shadow: 0 0 0 6px rgba(0,232,122,0); }
+  }
+
+  .ide-number {
+    font-family: 'DM Mono', 'Courier New', Courier, monospace; font-size: 10px;
+    letter-spacing: 0.3em; color: rgba(201,168,76,0.4);
+    margin-bottom: 16px; text-transform: uppercase;
+  }
+
+  .ide-title {
+    font-family: 'Bebas Neue', 'Arial Black', Impact, sans-serif;
+    font-size: clamp(52px, 6vw, 88px); line-height: 0.92;
+    letter-spacing: 0.02em; color: var(--white); margin-bottom: 12px;
+  }
+  .ide-title .gold { color: var(--gold); }
+  .ide-title .purple { color: #A98FE8; }
+
+  .ide-tagline {
+    font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif; font-size: 22px;
+    font-weight: 300; font-style: italic;
+    color: rgba(240,237,230,0.45); margin-bottom: 36px; line-height: 1.5;
+  }
+
+  .ide-desc {
+    font-size: 17px; font-weight: 300; line-height: 1.85;
+    color: rgba(240,237,230,0.6); margin-bottom: 48px;
+  }
+
+  .ide-pricing-row {
+    display: flex; align-items: flex-end; gap: 24px; margin-bottom: 36px;
+    padding: 24px; background: rgba(201,168,76,0.04);
+    border: 1px solid rgba(201,168,76,0.15);
+  }
+  .ide-price-block { display: flex; flex-direction: column; }
+  .ide-price-label {
+    font-family: 'DM Mono', 'Courier New', Courier, monospace; font-size: 9px;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--grey); margin-bottom: 6px;
+  }
+  .ide-price {
+    font-family: 'Bebas Neue', 'Arial Black', Impact, sans-serif; font-size: 52px;
+    color: var(--gold); line-height: 1;
+  }
+  .ide-price sup {
+    font-family: 'DM Mono', 'Courier New', Courier, monospace; font-size: 20px;
+    vertical-align: super; margin-right: 2px; color: rgba(201,168,76,0.6);
+  }
+  .ide-price-period {
+    font-family: 'DM Mono', 'Courier New', Courier, monospace; font-size: 10px;
+    letter-spacing: 0.15em; color: var(--grey); margin-top: 4px;
+  }
+  .ide-price-divider { width: 1px; height: 60px; background: var(--grey2); }
+  .ide-price-block.lifetime .ide-price { color: var(--white); }
+  .ide-price-block.lifetime .ide-price-label { color: var(--gold); }
+
+  .ide-cta-row { display: flex; gap: 16px; flex-wrap: wrap; }
+  .ide-btn-main {
+    font-family: 'DM Mono', 'Courier New', Courier, monospace; font-size: 12px;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--black); background: var(--gold);
+    padding: 18px 40px; text-decoration: none;
+    display: inline-flex; align-items: center; gap: 10px;
+    transition: all 0.3s; position: relative; overflow: hidden;
+  }
+  .ide-btn-main::after {
+    content: ''; position: absolute; inset: 0;
+    background: var(--gold-light); transform: translateX(-100%); transition: transform 0.3s ease;
+  }
+  .ide-btn-main:hover::after { transform: translateX(0); }
+  .ide-btn-main span { position: relative; z-index: 1; }
+  .ide-btn-yt {
+    font-family: 'DM Mono', 'Courier New', Courier, monospace; font-size: 12px;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--white);
+    border: 1px solid var(--grey2);
+    padding: 18px 32px; text-decoration: none;
+    display: inline-flex; align-items: center; gap: 10px;
+    transition: all 0.3s;
+  }
+  .ide-btn-yt:hover { border-color: #FF0000; color: #FF0000; }
+
+  /* IDE FEATURE GRID */
+  .ide-features-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 2px; margin-top: 8px;
+  }
+  .ide-feature-item {
+    background: var(--black3); padding: 28px 24px;
+    border: 1px solid transparent;
+    transition: all 0.35s;
+    position: relative; overflow: hidden;
+  }
+  .ide-feature-item::before {
+    content: ''; position: absolute; left: 0; top: 0; bottom: 0;
+    width: 2px; background: var(--gold); transform: scaleY(0);
+    transition: transform 0.35s ease; transform-origin: bottom;
+  }
+  .ide-feature-item:hover::before { transform: scaleY(1); }
+  .ide-feature-item:hover { border-color: rgba(201,168,76,0.15); }
+  .ide-feature-icon {
+    font-size: 22px; margin-bottom: 10px;
+  }
+  .ide-feature-name {
+    font-family: 'DM Mono', 'Courier New', Courier, monospace; font-size: 10px;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 6px;
+  }
+  .ide-feature-desc {
+    font-size: 13px; color: rgba(240,237,230,0.45); line-height: 1.6;
+  }
+
+  /* IDE CODE MOCKUP */
+  .ide-mockup {
+    position: relative;
+  }
+  .ide-mockup-window {
+    background: #0D0E14;
+    border: 1px solid var(--grey2);
+    box-shadow: 0 40px 120px rgba(0,0,0,0.6), 0 0 80px rgba(124,92,191,0.08);
+    overflow: hidden;
+  }
+  .ide-mockup-bar {
+    background: #131520; padding: 14px 20px;
+    display: flex; align-items: center; gap: 10px;
+    border-bottom: 1px solid var(--grey2);
+  }
+  .ide-mockup-dot {
+    width: 10px; height: 10px; border-radius: 50%;
+  }
+  .ide-mockup-title {
+    font-family: 'DM Mono', 'Courier New', Courier, monospace; font-size: 10px;
+    letter-spacing: 0.15em; color: var(--grey); flex: 1; text-align: center;
+  }
+  .ide-mockup-tabs {
+    display: flex; background: #0D0E14;
+    border-bottom: 1px solid var(--grey2);
+    overflow-x: auto;
+  }
+  .ide-tab {
+    font-family: 'DM Mono', 'Courier New', Courier, monospace; font-size: 10px; letter-spacing: 0.1em;
+    padding: 10px 20px; color: var(--grey);
+    border-right: 1px solid var(--grey2); white-space: nowrap;
+    cursor: pointer;
+  }
+  .ide-tab.active { color: var(--gold); background: rgba(201,168,76,0.05); border-bottom: 1px solid var(--gold); }
+  .ide-code {
+    padding: 24px 20px; font-family: 'DM Mono', 'Courier New', Courier, monospace;
+    font-size: 12px; line-height: 1.9; overflow-x: auto;
+    min-height: 260px;
+  }
+  .c-comment { color: #4A4A6A; }
+  .c-keyword { color: #A98FE8; }
+  .c-string  { color: #E8C97A; }
+  .c-func    { color: #00E87A; }
+  .c-var     { color: #C9A84C; }
+  .c-num     { color: #FF8C6B; }
+  .c-normal  { color: #8A8AAA; }
+
+  .ide-mockup-status {
+    background: #0A0B10; border-top: 1px solid var(--grey2);
+    padding: 8px 20px; display: flex; gap: 24px; align-items: center;
+  }
+  .ide-status-item {
+    font-family: 'DM Mono', 'Courier New', Courier, monospace; font-size: 9px;
+    letter-spacing: 0.15em; color: var(--grey);
+    display: flex; align-items: center; gap: 6px;
+  }
+  .ide-status-dot { width: 5px; height: 5px; border-radius: 50%; }
+
+  .ide-floating-badge {
+    position: absolute; top: -18px; right: 30px;
+    background: var(--ai-purple); color: #fff;
+    font-family: 'DM Mono', 'Courier New', Courier, monospace; font-size: 9px;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    padding: 8px 16px;
+    box-shadow: 0 4px 24px rgba(124,92,191,0.4);
+  }
+
+  /* ABOUT */
+  .about {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: center; background: var(--black);
+  }
+  .about-image { position: relative; height: 600px; overflow: hidden; }
+  .about-image img {
+    width: 100%; height: 100%; object-fit: cover;
+    filter: brightness(0.7) saturate(0.6); transition: transform 0.8s ease;
+  }
+  .about-image:hover img { transform: scale(1.03); }
+  .about-image-frame {
+    position: absolute; inset: 20px;
+    border: 1px solid rgba(201,168,76,0.2); pointer-events: none;
+  }
+  .about-image-tag {
+    position: absolute; bottom: 30px; left: 30px;
+    font-family: 'DM Mono', 'Courier New', Courier, monospace; font-size: 9px;
+    letter-spacing: 0.2em; color: var(--gold);
+    background: rgba(6,6,8,0.85); padding: 8px 14px;
+  }
+  .about-text p {
+    font-size: 18px; font-weight: 300; line-height: 1.9;
+    color: rgba(240,237,230,0.65); margin-bottom: 24px;
+  }
+  .about-features { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 48px; }
+  .about-feature {
+    border-left: 2px solid var(--gold); padding: 16px 20px;
+    background: rgba(201,168,76,0.04);
+  }
+  .about-feature-title {
+    font-family: 'DM Mono', 'Courier New', Courier, monospace; font-size: 10px;
+    letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 6px;
+  }
+  .about-feature-text { font-size: 14px; color: rgba(240,237,230,0.5); line-height: 1.6; }
+
+  /* ALL PRODUCTS */
+  .products { background: var(--black3); }
+  .products-header {
+    display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 80px;
+  }
+  .products-header-right {
+    font-size: 15px; font-style: italic;
+    color: rgba(240,237,230,0.35); max-width: 300px;
+    text-align: right; line-height: 1.6;
+  }
+  .products-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+  .product-card {
+    position: relative; overflow: hidden;
+    background: var(--black2); cursor: pointer;
+  }
+  .product-card-img {
+    width: 100%; height: 280px; object-fit: cover;
+    filter: brightness(0.4) saturate(0.3); transition: all 0.6s ease; display: block;
+  }
+  .product-card:hover .product-card-img { filter: brightness(0.55) saturate(0.7); transform: scale(1.05); }
+  .product-card-body {
+    padding: 32px; border-top: 1px solid var(--grey2); transition: border-color 0.3s;
+  }
+  .product-card:hover .product-card-body { border-color: var(--gold); }
+  .product-status {
+    font-family: 'DM Mono', 'Courier New', Courier, monospace; font-size: 9px;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    display: inline-flex; align-items: center; gap: 6px; margin-bottom: 14px;
+  }
+  .product-status-dot { width: 5px; height: 5px; border-radius: 50%; }
+  .product-status.live { color: var(--green); }
+  .product-status.live .product-status-dot { background: var(--green); animation: pulse 2s infinite; }
+  .product-status.dev { color: var(--blue); }
+  .product-status.dev .product-status-dot { background: var(--blue); }
+  .product-name {
+    font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif; font-size: 24px;
+    font-weight: 300; color: var(--white); margin-bottom: 10px; line-height: 1.2;
+  }
+  .product-desc {
+    font-size: 14px; color: rgba(240,237,230,0.4); line-height: 1.7; margin-bottom: 20px;
+  }
+  .product-price {
+    font-family: 'Bebas Neue', 'Arial Black', Impact, sans-serif; font-size: 28px;
+    color: var(--gold); letter-spacing: 0.05em;
+  }
+  .product-price span {
+    font-family: 'DM Mono', 'Courier New', Courier, monospace; font-size: 10px;
+    color: var(--grey); letter-spacing: 0.1em;
+    vertical-align: middle; margin-left: 6px;
+  }
+  .product-cta {
+    display: inline-block; margin-top: 16px;
+    font-family: 'DM Mono', 'Courier New', Courier, monospace; font-size: 10px;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--black); background: var(--gold);
+    padding: 10px 22px; text-decoration: none;
+    transition: background 0.3s;
+  }
+  .product-cta:hover { background: var(--gold-light); }
+  .product-cta.ghost {
+    background: transparent; color: var(--grey);
+    border: 1px solid var(--grey2);
+  }
+  .product-cta.ghost:hover { border-color: var(--gold); color: var(--gold); background: transparent; }
+  .product-card-hover-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(201,168,76,0.08), transparent);
+    opacity: 0; transition: opacity 0.4s; pointer-events: none;
+  }
+  .product-card:hover .product-card-hover-overlay { opacity: 1; }
+
+  .product-featured {
+    grid-column: span 3;
+    display: grid; grid-template-columns: 1fr 1.2fr;
+    background: var(--black);
+    border: 1px solid rgba(201,168,76,0.2);
+  }
+  .product-featured .product-card-img { height: 100%; min-height: 400px; }
+  .product-featured .product-card-body {
+    padding: 52px; border-top: none;
+    border-left: 1px solid var(--grey2);
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .product-featured:hover .product-card-body { border-left-color: var(--gold); }
+  .product-featured .product-name { font-size: 36px; margin-bottom: 14px; }
+  .product-featured .product-desc { font-size: 16px; max-width: 460px; }
+  .product-featured-features {
+    display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0;
+  }
+  .product-pill {
+    font-family: 'DM Mono', 'Courier New', Courier, monospace; font-size: 9px;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    padding: 5px 12px; border: 1px solid var(--grey2); color: var(--grey);
+  }
+  .product-pill.ai { border-color: rgba(124,92,191,0.4); color: #A98FE8; }
+  .product-cta-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 6px; }
+
+  /* TRUST */
+  .trust {
+    background: var(--black2); padding: 80px 60px;
+    display: flex; gap: 60px; align-items: center;
+    border-top: 1px solid var(--grey2); border-bottom: 1px solid var(--grey2);
+  }
+  .trust-title { font-size: 13px; font-style: italic; color: var(--grey); white-space: nowrap; }
+  .trust-logos { display: flex; gap: 60px; align-items: center; flex: 1; }
+  .trust-logo {
+    font-family: 'DM Mono', 'Courier New', Courier, monospace; font-size: 11px;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: rgba(240,237,230,0.2); transition: color 0.3s;
+  }
+  .trust-logo:hover { color: rgba(240,237,230,0.6); }
+
+  /* TESTIMONIALS */
+  .testimonials { background: var(--black2); position: relative; overflow: hidden; }
+  .testimonials-bg {
+    position: absolute; inset: 0;
+    background-image: url('https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=1800&q=80');
+    background-size: cover; background-position: center;
+    filter: brightness(0.05) saturate(0.1);
+  }
+  .testimonials-content { position: relative; z-index: 1; }
+  .testimonials-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 2px; margin-top: 80px;
+  }
+  .testimonial-card {
+    background: rgba(10,11,15,0.9); padding: 48px 40px;
+    border: 1px solid var(--grey2); transition: all 0.4s; position: relative;
+  }
+  .testimonial-card::before {
+    content: '"'; position: absolute; top: 20px; left: 36px;
+    font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif; font-size: 80px;
+    color: var(--gold); opacity: 0.15; line-height: 1;
+  }
+  .testimonial-card:hover { border-color: var(--gold); background: rgba(10,11,15,0.95); }
+  .testimonial-text {
+    font-size: 17px; font-weight: 300; font-style: italic;
+    color: rgba(240,237,230,0.7); line-height: 1.8;
+    margin-bottom: 36px; position: relative;
+  }
+  .testimonial-client { display: flex; align-items: center; gap: 16px; }
+  .testimonial-avatar {
+    width: 48px; height: 48px; border-radius: 50%;
+    overflow: hidden; border: 1px solid var(--gold);
+  }
+  .testimonial-avatar img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(0.5); }
+  .testimonial-name {
+    font-family: 'DM Mono', 'Courier New', Courier, monospace; font-size: 11px;
+    letter-spacing: 0.1em; color: var(--white); margin-bottom: 4px;
+  }
+  .testimonial-role {
+    font-family: 'DM Mono', 'Courier New', Courier, monospace; font-size: 9px;
+    letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold);
+  }
+  .stars { display: flex; gap: 3px; margin-bottom: 20px; }
+  .star { color: var(--gold); font-size: 13px; }
+
+
+
+  /* WHATSAPP FLOATING BUTTON */
+  .wa-float {
+    position: fixed; bottom: 36px; right: 36px; z-index: 999;
+    display: flex; flex-direction: column; align-items: flex-end; gap: 12px;
+  }
+  .wa-float-btn {
+    width: 60px; height: 60px; border-radius: 50%;
+    background: #25D366; display: flex; align-items: center; justify-content: center;
+    text-decoration: none; box-shadow: 0 8px 32px rgba(37,211,102,0.4);
+    transition: all 0.3s; animation: waPulse 3s ease-in-out infinite;
+  }
+  .wa-float-btn:hover { transform: scale(1.1); box-shadow: 0 12px 40px rgba(37,211,102,0.6); }
+  @keyframes waPulse {
+    0%,100% { box-shadow: 0 8px 32px rgba(37,211,102,0.4), 0 0 0 0 rgba(37,211,102,0.3); }
+    50%      { box-shadow: 0 8px 32px rgba(37,211,102,0.4), 0 0 0 14px rgba(37,211,102,0); }
+  }
+  .wa-float-label {
+    background: var(--black2); color: var(--white);
+    font-family: 'DM Mono', 'Courier New', Courier, monospace; font-size: 10px;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    padding: 8px 16px; border: 1px solid var(--grey2);
+    white-space: nowrap; opacity: 0; transform: translateX(10px);
+    transition: all 0.3s; pointer-events: none;
+  }
+  .wa-float:hover .wa-float-label { opacity: 1; transform: translateX(0); }
+
+  /* PORTFOLIO / CASE STUDY */
+  .portfolio-section { background: var(--black2); }
+  .portfolio-grid {
+    display: grid; grid-template-columns: repeat(3,1fr); gap: 2px; margin-top: 70px;
+  }
+  .portfolio-card {
+    position: relative; overflow: hidden; cursor: pointer;
+    background: var(--black3); border: 1px solid var(--grey2);
+    transition: border-color 0.35s;
+  }
+  .portfolio-card:hover { border-color: var(--gold); }
+  .portfolio-img {
+    width: 100%; height: 220px; object-fit: cover;
+    filter: brightness(0.45) saturate(0.4); transition: all 0.5s;
+    display: block;
+  }
+  .portfolio-card:hover .portfolio-img { filter: brightness(0.65) saturate(0.8); transform: scale(1.04); }
+  .portfolio-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(6,6,8,0.95) 0%, transparent 55%);
+  }
+  .portfolio-body { padding: 28px 28px 32px; }
+  .portfolio-tag {
+    font-family: 'DM Mono', 'Courier New', Courier, monospace; font-size: 9px;
+    letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 10px;
+  }
+  .portfolio-title {
+    font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif; font-size: 22px;
+    font-weight: 300; color: var(--white); margin-bottom: 8px; line-height: 1.2;
+  }
+  .portfolio-desc {
+    font-size: 13px; color: rgba(240,237,230,0.4); line-height: 1.7; margin-bottom: 18px;
+  }
+  .portfolio-link {
+    font-family: 'DM Mono', 'Courier New', Courier, monospace; font-size: 10px;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--gold); text-decoration: none;
+    display: inline-flex; align-items: center; gap: 8px; transition: gap 0.3s;
+  }
+  .portfolio-link:hover { gap: 14px; }
+  .portfolio-results {
+    display: flex; gap: 24px; margin-top: 14px; padding-top: 14px;
+    border-top: 1px solid var(--grey2);
+  }
+  .portfolio-result-num {
+    font-family: 'Bebas Neue', 'Arial Black', Impact, sans-serif; font-size: 28px; color: var(--gold); line-height: 1;
+  }
+  .portfolio-result-label {
+    font-family: 'DM Mono', 'Courier New', Courier, monospace; font-size: 8px;
+    letter-spacing: 0.15em; text-transform: uppercase; color: var(--grey); margin-top: 3px;
+  }
+
+  /* YOUTUBE SECTION */
+  .youtube-section { background: var(--black); position: relative; overflow: hidden; }
+  .youtube-bg-glow {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+    width: 800px; height: 400px;
+    background: radial-gradient(ellipse, rgba(255,0,0,0.06), transparent 65%);
+    pointer-events: none;
+  }
+  .youtube-inner { position: relative; z-index: 1; }
+  .youtube-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; margin-top: 70px;
+  }
+  .youtube-embed-wrap {
+    position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;
+    border: 1px solid var(--grey2); box-shadow: 0 20px 80px rgba(0,0,0,0.5);
+  }
+  .youtube-embed-wrap iframe {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;
+  }
+  .youtube-text-title {
+    font-family: 'Bebas Neue', 'Arial Black', Impact, sans-serif;
+    font-size: clamp(40px, 4vw, 64px); line-height: 0.95;
+    letter-spacing: 0.02em; color: var(--white); margin-bottom: 20px;
+  }
+  .youtube-text-title .red { color: #FF3333; }
+  .youtube-sub {
+    font-size: 17px; font-weight: 300; font-style: italic;
+    color: rgba(240,237,230,0.45); line-height: 1.8; margin-bottom: 36px;
+  }
+  .youtube-stats { display: flex; gap: 40px; margin-bottom: 40px; }
+  .youtube-stat-num {
+    font-family: 'Bebas Neue', 'Arial Black', Impact, sans-serif; font-size: 40px; color: #FF3333; line-height: 1;
+  }
+  .youtube-stat-label {
+    font-family: 'DM Mono', 'Courier New', Courier, monospace; font-size: 9px;
+    letter-spacing: 0.18em; text-transform: uppercase; color: var(--grey); margin-top: 4px;
+  }
+  .youtube-cta {
+    font-family: 'DM Mono', 'Courier New', Courier, monospace; font-size: 12px;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    color: #fff; background: #FF0000;
+    padding: 16px 36px; text-decoration: none; display: inline-flex;
+    align-items: center; gap: 10px; transition: background 0.3s;
+  }
+  .youtube-cta:hover { background: #CC0000; }
+
+  /* NEWSLETTER */
+  .newsletter-section {
+    background: var(--black2); position: relative; overflow: hidden;
+    padding: 100px 60px;
+  }
+  .newsletter-glow {
+    position: absolute; bottom: -100px; right: -100px;
+    width: 600px; height: 400px;
+    background: radial-gradient(ellipse, rgba(201,168,76,0.08), transparent 65%);
+    pointer-events: none;
+  }
+  .newsletter-inner {
+    position: relative; z-index: 1; text-align: center; max-width: 640px; margin: 0 auto;
+  }
+  .newsletter-title {
+    font-family: 'Bebas Neue', 'Arial Black', Impact, sans-serif;
+    font-size: clamp(44px, 5vw, 72px); line-height: 0.95;
+    letter-spacing: 0.02em; color: var(--white); margin-bottom: 20px;
+  }
+  .newsletter-title .gold { color: var(--gold); }
+  .newsletter-sub {
+    font-size: 17px; font-weight: 300; font-style: italic;
+    color: rgba(240,237,230,0.45); line-height: 1.8; margin-bottom: 44px;
+  }
+  .newsletter-form {
+    display: flex; gap: 0; max-width: 520px; margin: 0 auto 20px;
+    border: 1px solid rgba(201,168,76,0.3);
+  }
+  .newsletter-input {
+    flex: 1; background: transparent; border: none; outline: none;
+    padding: 18px 24px; font-family: 'DM Mono', 'Courier New', Courier, monospace;
+    font-size: 12px; letter-spacing: 0.1em; color: var(--white);
+    caret-color: var(--gold);
+  }
+  .newsletter-input::placeholder { color: var(--grey); }
+  .newsletter-submit {
+    font-family: 'DM Mono', 'Courier New', Courier, monospace; font-size: 11px;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--black); background: var(--gold);
+    border: none; padding: 18px 28px; cursor: pointer;
+    transition: background 0.3s; white-space: nowrap;
+  }
+  .newsletter-submit:hover { background: var(--gold-light); }
+  .newsletter-note {
+    font-family: 'DM Mono', 'Courier New', Courier, monospace; font-size: 9px;
+    letter-spacing: 0.15em; color: var(--grey); text-transform: uppercase;
+  }
+  .newsletter-perks {
+    display: flex; justify-content: center; gap: 40px; margin-top: 44px;
+    flex-wrap: wrap;
+  }
+  .newsletter-perk {
+    display: flex; align-items: center; gap: 10px;
+    font-family: 'DM Mono', 'Courier New', Courier, monospace; font-size: 10px;
+    letter-spacing: 0.15em; text-transform: uppercase; color: var(--grey);
+  }
+  .newsletter-perk-dot { width: 5px; height: 5px; background: var(--gold); border-radius: 50%; flex-shrink: 0; }
+
+  @media (max-width: 1024px) {
+    .portfolio-grid { grid-template-columns: 1fr; }
+    .youtube-grid { grid-template-columns: 1fr; }
+    .newsletter-form { flex-direction: column; }
+    .newsletter-submit { width: 100%; }
+    .wa-float { bottom: 20px; right: 20px; }
+  }
+
+  /* WEBSITE BUILDER SERVICE */
+  .webbuilder-section {
+    background: var(--black); position: relative; overflow: hidden;
+    padding: 140px 60px;
+  }
+  .webbuilder-glow {
+    position: absolute; top: -150px; right: -150px;
+    width: 700px; height: 700px;
+    background: radial-gradient(ellipse, rgba(74,110,255,0.1), transparent 65%);
+    pointer-events: none;
+  }
+  .webbuilder-glow2 {
+    position: absolute; bottom: -100px; left: -100px;
+    width: 500px; height: 500px;
+    background: radial-gradient(ellipse, rgba(201,168,76,0.06), transparent 65%);
+    pointer-events: none;
+  }
+  .webbuilder-inner {
+    position: relative; z-index: 1;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 100px; align-items: center;
+  }
+  .webbuilder-slogan {
+    font-family: 'Bebas Neue', 'Arial Black', Impact, sans-serif;
+    font-size: clamp(48px, 5.5vw, 80px);
+    line-height: 0.95; letter-spacing: 0.02em;
+    color: var(--white); margin-bottom: 28px;
+  }
+  .webbuilder-slogan .gold { color: var(--gold); }
+  .webbuilder-slogan .blue { color: #4A6EFF; }
+  .webbuilder-tagline {
+    font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+    font-size: 20px; font-style: italic; font-weight: 300;
+    color: rgba(240,237,230,0.5); line-height: 1.7; margin-bottom: 44px;
+    max-width: 480px;
+  }
+  .webbuilder-platforms {
+    display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 44px;
+  }
+  .webbuilder-pill {
+    font-family: 'DM Mono', 'Courier New', Courier, monospace; font-size: 10px;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    padding: 8px 18px;
+    border: 1px solid rgba(201,168,76,0.25); color: var(--gold);
+    transition: all 0.3s;
+  }
+  .webbuilder-pill:hover { background: rgba(201,168,76,0.08); border-color: var(--gold); }
+  .webbuilder-btn {
+    font-family: 'DM Mono', 'Courier New', Courier, monospace; font-size: 12px;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--black); background: var(--gold);
+    padding: 18px 44px; text-decoration: none; display: inline-block;
+    position: relative; overflow: hidden; transition: all 0.3s;
+  }
+  .webbuilder-btn::after {
+    content: ''; position: absolute; inset: 0;
+    background: var(--gold-light); transform: translateX(-100%); transition: transform 0.3s ease;
+  }
+  .webbuilder-btn:hover::after { transform: translateX(0); }
+  .webbuilder-btn span { position: relative; z-index: 1; }
+
+  .webbuilder-cards {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 2px;
+  }
+  .webbuilder-card {
+    background: var(--black3); padding: 36px 32px;
+    border: 1px solid var(--grey2); transition: all 0.35s; position: relative; overflow: hidden;
+  }
+  .webbuilder-card::before {
+    content: ''; position: absolute; left: 0; top: 0; bottom: 0;
+    width: 2px; background: var(--blue); transform: scaleY(0);
+    transition: transform 0.35s ease; transform-origin: bottom;
+  }
+  .webbuilder-card:hover::before { transform: scaleY(1); }
+  .webbuilder-card:hover { border-color: rgba(74,110,255,0.25); }
+  .webbuilder-card-icon { font-size: 24px; margin-bottom: 14px; }
+  .webbuilder-card-title {
+    font-family: 'DM Mono', 'Courier New', Courier, monospace; font-size: 10px;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: #4A6EFF; margin-bottom: 8px;
+  }
+  .webbuilder-card-text {
+    font-size: 13px; color: rgba(240,237,230,0.4); line-height: 1.7;
+  }
+
+  @media (max-width: 1024px) {
+    .webbuilder-inner { grid-template-columns: 1fr; gap: 60px; }
+    .webbuilder-cards { grid-template-columns: 1fr; }
+  }
+
+  /* FAQ */
+  .faq-section { background: var(--black3); }
+  .faq-grid { display: flex; flex-direction: column; gap: 2px; margin-top: 60px; max-width: 860px; }
+  .faq-item { border: 1px solid var(--grey2); background: var(--black2); transition: border-color 0.3s; }
+  .faq-item.open { border-color: rgba(201,168,76,0.3); }
+  .faq-question {
+    padding: 28px 36px; cursor: pointer;
+    display: flex; justify-content: space-between; align-items: center; gap: 20px;
+    font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif; font-size: 20px;
+    font-weight: 300; color: var(--white); transition: color 0.3s; user-select: none;
+  }
+  .faq-item.open .faq-question { color: var(--gold); }
+  .faq-icon { font-family: 'DM Mono', 'Courier New', Courier, monospace; font-size: 20px; color: var(--gold); flex-shrink: 0; transition: transform 0.3s; }
+  .faq-item.open .faq-icon { transform: rotate(45deg); }
+  .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.4s ease; }
+  .faq-answer-inner { padding: 0 36px 28px; font-size: 16px; font-weight: 300; line-height: 1.9; color: rgba(240,237,230,0.55); }
+
+  /* LEGAL */
+  .legal-section { background: var(--black2); }
+  .legal-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 2px; margin-top: 60px; }
+  .legal-card {
+    background: var(--black3); padding: 44px 36px;
+    border: 1px solid var(--grey2); transition: all 0.3s; position: relative; overflow: hidden;
+  }
+  .legal-card::before {
+    content: ''; position: absolute; left: 0; top: 0; bottom: 0;
+    width: 2px; background: var(--gold); transform: scaleY(0);
+    transition: transform 0.3s ease; transform-origin: bottom;
+  }
+  .legal-card:hover::before { transform: scaleY(1); }
+  .legal-card:hover { border-color: rgba(201,168,76,0.2); }
+  .legal-icon { font-size: 28px; margin-bottom: 20px; }
+  .legal-title { font-family: 'DM Mono', 'Courier New', Courier, monospace; font-size: 11px; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; }
+  .legal-text { font-size: 14px; font-weight: 300; line-height: 1.85; color: rgba(240,237,230,0.45); }
+
+  /* CONTACT / SOCIAL */
+  .contact-section {
+    background: var(--black2);
+    padding: 120px 60px;
+    position: relative; overflow: hidden;
+  }
+  .contact-glow {
+    position: absolute; top: -100px; left: 50%;
+    transform: translateX(-50%);
+    width: 600px; height: 400px;
+    background: radial-gradient(ellipse, rgba(201,168,76,0.06), transparent 70%);
+    pointer-events: none;
+  }
+  .contact-inner {
+    position: relative; z-index: 1;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start;
+  }
+  .contact-info-block { margin-bottom: 40px; }
+  .contact-info-label {
+    font-family: 'DM Mono', 'Courier New', Courier, monospace; font-size: 9px;
+    letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--grey); margin-bottom: 10px;
+  }
+  .contact-info-val {
+    font-size: 18px; color: rgba(240,237,230,0.7);
+    text-decoration: none; display: block;
+    transition: color 0.3s;
+  }
+  .contact-info-val:hover { color: var(--gold); }
+  .contact-info-val.phone {
+    font-family: 'DM Mono', 'Courier New', Courier, monospace; font-size: 16px; letter-spacing: 0.05em;
+  }
+
+  .social-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .social-card {
+    display: flex; align-items: center; gap: 16px;
+    padding: 20px 24px; text-decoration: none;
+    border: 1px solid var(--grey2);
+    transition: all 0.3s; background: rgba(10,11,15,0.5);
+  }
+  .social-card:hover { border-color: var(--gold); background: rgba(201,168,76,0.04); }
+  .social-icon { font-size: 20px; flex-shrink: 0; }
+  .social-name {
+    font-family: 'DM Mono', 'Courier New', Courier, monospace; font-size: 10px;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--grey); margin-bottom: 4px; transition: color 0.3s;
+  }
+  .social-card:hover .social-name { color: var(--gold); }
+  .social-handle { font-size: 13px; color: rgba(240,237,230,0.3); }
+  .social-slogan {
+    font-family: 'DM Mono', 'Courier New', Courier, monospace; font-size: 9px;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--gold); margin-top: 5px;
+  }
+  .social-card.yt:hover { border-color: #FF0000; }
+  .social-card.yt:hover .social-name { color: #FF0000; }
+  .social-card.fb:hover { border-color: #4267B2; }
+  .social-card.fb:hover .social-name { color: #4267B2; }
+  .social-card.li:hover { border-color: #0A66C2; }
+  .social-card.li:hover .social-name { color: #0A66C2; }
+  .social-card.wa:hover { border-color: #25D366; }
+  .social-card.wa:hover .social-name { color: #25D366; }
+  .social-card.tg:hover { border-color: #2AABEE; }
+  .social-card.tg:hover .social-name { color: #2AABEE; }
+
+  /* CTA */
+  .cta-section {
+    position: relative; padding: 160px 60px;
+    text-align: center; overflow: hidden; background: var(--black);
+  }
+  .cta-bg {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 50%, rgba(201,168,76,0.07), transparent);
+  }
+  .cta-title {
+    font-family: 'Bebas Neue', 'Arial Black', Impact, sans-serif;
+    font-size: clamp(60px, 8vw, 110px);
+    letter-spacing: 0.03em; color: var(--white);
+    line-height: 0.95; margin-bottom: 36px; position: relative;
+  }
+  .cta-title .gold { color: var(--gold); }
+  .cta-sub {
+    font-size: 18px; font-style: italic; font-weight: 300;
+    color: rgba(240,237,230,0.4); margin-bottom: 60px; position: relative;
+  }
+  .cta-actions { display: flex; gap: 20px; justify-content: center; position: relative; }
+
+  /* FOOTER */
+  footer {
+    background: var(--black2); padding: 80px 60px 48px;
+    border-top: 1px solid var(--grey2);
+  }
+  .footer-top {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 60px; margin-bottom: 60px;
+  }
+  .footer-brand {
+    font-family: 'Bebas Neue', 'Arial Black', Impact, sans-serif; font-size: 32px;
+    letter-spacing: 0.1em; margin-bottom: 16px;
+  }
+  .footer-brand span { color: var(--gold); }
+  .footer-tagline {
+    font-size: 14px; font-style: italic; color: var(--grey);
+    line-height: 1.7; max-width: 260px; margin-bottom: 28px;
+  }
+  .footer-socials { display: flex; gap: 16px; flex-wrap: wrap; }
+  .footer-social-link {
+    font-family: 'DM Mono', 'Courier New', Courier, monospace; font-size: 9px;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--grey); text-decoration: none;
+    border: 1px solid var(--grey2); padding: 6px 12px;
+    transition: all 0.3s;
+  }
+  .footer-social-link:hover { color: var(--gold); border-color: var(--gold); }
+  .footer-col-title {
+    font-family: 'DM Mono', 'Courier New', Courier, monospace; font-size: 9px;
+    letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 24px;
+  }
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+  .footer-links a {
+    font-size: 14px; color: var(--grey);
+    text-decoration: none; transition: color 0.3s;
+  }
+  .footer-links a:hover { color: var(--white); }
+  .footer-bottom {
+    display: flex; justify-content: space-between; align-items: center;
+    border-top: 1px solid var(--grey2); padding-top: 32px;
+  }
+  .footer-copy {
+    font-family: 'DM Mono', 'Courier New', Courier, monospace; font-size: 10px;
+    letter-spacing: 0.15em; color: var(--grey);
+  }
+  .footer-badges { display: flex; gap: 12px; }
+  .footer-badge {
+    font-family: 'DM Mono', 'Courier New', Courier, monospace; font-size: 9px;
+    letter-spacing: 0.2em; color: var(--gold);
+    border: 1px solid rgba(201,168,76,0.3); padding: 6px 14px;
+  }
+  .footer-badge.ai { color: #A98FE8; border-color: rgba(124,92,191,0.3); }
+
+  /* ANIMATIONS */
+  .fade-up {
+    opacity: 0; transform: translateY(30px);
+    transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 1024px) {
+    nav { padding: 20px 24px; }
+    .nav-links { display: none; }
+    .nav-social-links { display: none; }
+    section { padding: 80px 24px; }
+    .hero { padding: 0 24px 60px; }
+    .hero-stats { display: none; }
+    .hero-scroll { display: none; }
+    .ide-hero-inner { grid-template-columns: 1fr; padding: 80px 24px; gap: 60px; }
+    .about { grid-template-columns: 1fr; }
+    .about-image { height: 400px; }
+    .products-grid { grid-template-columns: 1fr; }
+    .product-featured { grid-column: span 1; grid-template-columns: 1fr; }
+    .product-featured .product-card-img { height: 260px; min-height: auto; }
+    .testimonials-grid { grid-template-columns: 1fr; }
+    .pricing-grid { grid-template-columns: 1fr; max-width: 400px; }
+    .footer-top { grid-template-columns: 1fr 1fr; }
+    .trust { flex-direction: column; gap: 24px; }
+    .trust-logos { flex-wrap: wrap; gap: 24px; }
+    .contact-inner { grid-template-columns: 1fr; gap: 48px; }
+    .social-grid { grid-template-columns: 1fr; }
+    .ide-features-grid { grid-template-columns: 1fr; }
+    .ide-pricing-row { flex-wrap: wrap; }
+  }
+</style>
+</head>
+<body>
+
+
+<!-- WHATSAPP FLOATING BUTTON -->
+<a href="https://wa.me/8801350058446" target="_blank" class="wa-float" title="Chat on WhatsApp">
+  <span class="wa-float-label">Chat on WhatsApp</span>
+  <div class="wa-float-btn">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="white">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+      <path d="M12 0C5.373 0 0 5.373 0 12c0 2.117.553 4.103 1.518 5.829L0 24l6.335-1.652A11.954 11.954 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.006-1.368l-.36-.214-3.732.979.995-3.638-.235-.374A9.818 9.818 0 1112 21.818z"/>
+    </svg>
+  </div>
+</a>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+<div class="progress-bar" id="progressBar"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Rev<span>Forge</span></a>
+  <ul class="nav-links">
+    <li><a href="https://hellorabiul2-netizen.github.io/revforgeglobal1/" target="_blank">Main Site</a></li>
+    <li><a href="#ide-v15">IDE V15</a></li>
+    <li><a href="#products">Products</a></li>
+    <li><a href="#testimonials">Clients</a></li>
+    <li><a href="#portfolio">Portfolio</a></li>
+    <li><a href="#webbuilder">Web Build</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#legal">Legal</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="nav-social-links">
+      <a href="https://www.youtube.com/@RevForgeGlobal" target="_blank" title="YouTube">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-2.7A12 12 0 0012 3.3a12 12 0 00-3.82.69 4.83 4.83 0 01-3.77 2.7A4.92 4.92 0 002 11.5v1A4.92 4.92 0 004.41 17.31a4.83 4.83 0 013.77 2.7A12 12 0 0012 20.7a12 12 0 003.82-.69 4.83 4.83 0 013.77-2.7A4.92 4.92 0 0022 12.5v-1a4.92 4.92 0 00-2.41-4.81zM10 15V9l5 3z"/></svg>
+      </a>
+      <a href="https://www.facebook.com/profile.php?id=61576694910092" target="_blank" title="Facebook">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+      </a>
+      <a href="https://www.linkedin.com/in/rabiul-hasan-7480303b8" target="_blank" title="LinkedIn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+      </a>
+    </div>
+    <a href="https://mdrabiul.gumroad.com/l/uzrjim" target="_blank" class="nav-cta">Buy Now</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-grain"></div>
+  <div class="hero-ai-glow"></div>
+
+  <div class="hero-stats">
+    <div>
+      <div class="hero-stat-num">500+</div>
+      <div class="hero-stat-label">Active Users</div>
+    </div>
+    <div class="hero-stat-divider"></div>
+    <div>
+      <div class="hero-stat-num">5</div>
+      <div class="hero-stat-label">Elite Tools</div>
+    </div>
+    <div class="hero-stat-divider"></div>
+    <div>
+      <div class="hero-stat-num">AI</div>
+      <div class="hero-stat-label">Powered Core</div>
+    </div>
+  </div>
+
+  <div class="hero-eyebrow">Bangladesh's #1 Elite Windows Software</div>
+  <h1 class="hero-title">
+    FORGE YOUR<br>
+    <span class="accent">REVENUE.</span>
+  </h1>
+  <p class="hero-sub">
+    AI-powered automation tools built for agencies, developers, and operators who demand weapons — not demos.
+  </p>
+  <div class="hero-actions">
+    <a href="#ide-v15" class="btn-primary"><span>See IDE V15 →</span></a>
+    <a href="https://www.youtube.com/@RevForgeGlobal" target="_blank" class="btn-ghost">
+      Watch on YouTube
+      <svg width="16" height="10" viewBox="0 0 16 10" fill="none"><path d="M1 5h14M10 1l5 4-5 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+    </a>
+  </div>
+  <div class="hero-scroll">Scroll to discover</div>
+</div>
+
+<!-- MARQUEE -->
+<div class="marquee-section">
+  <div class="marquee-track">
+    <div class="marquee-item"><span class="marquee-dot"></span> AI-Powered IDE V15 <span class="marquee-dot"></span> Python + Nuitka Built <span class="marquee-dot"></span> HWID License Lock <span class="marquee-dot"></span> Gumroad Integration <span class="marquee-dot"></span> AV-Safe EXE <span class="marquee-dot"></span> Lifetime Keys Available <span class="marquee-dot"></span> 1-Click Automation <span class="marquee-dot"></span> Bangladesh's Finest <span class="marquee-dot"></span> Multi-Model AI Core <span class="marquee-dot"></span></div>
+    <div class="marquee-item"><span class="marquee-dot"></span> AI-Powered IDE V15 <span class="marquee-dot"></span> Python + Nuitka Built <span class="marquee-dot"></span> HWID License Lock <span class="marquee-dot"></span> Gumroad Integration <span class="marquee-dot"></span> AV-Safe EXE <span class="marquee-dot"></span> Lifetime Keys Available <span class="marquee-dot"></span> 1-Click Automation <span class="marquee-dot"></span> Bangladesh's Finest <span class="marquee-dot"></span> Multi-Model AI Core <span class="marquee-dot"></span></div>
+  </div>
+</div>
+
+<!-- ======================== IDE V15 HERO SECTION ======================== -->
+<section class="ide-hero" id="ide-v15">
+  <div class="ide-hero-glow"></div>
+  <div class="ide-hero-glow2"></div>
+  <div class="ide-hero-inner">
+
+    <!-- LEFT: INFO -->
+    <div>
+      <div class="ide-number fade-up">// Product 01 — Flagship</div>
+      <div class="ide-badge-row fade-up">
+        <span class="ide-badge live">Live Now</span>
+        <span class="ide-badge ai">🤖 AI-Powered</span>
+        <span class="ide-badge">V15.0</span>
+        <span class="ide-badge">Windows</span>
+      </div>
+
+      <h2 class="ide-title fade-up">
+        REVFORGE<br>
+        <span class="gold">IDE</span> <span class="purple">V15</span>
+      </h2>
+      <div class="ide-tagline fade-up">The only Python IDE that thinks while you code.</div>
+      <p class="ide-desc fade-up">
+        An AI-powered Python development environment engineered for professionals who ship. Built-in multi-model AI assistant, EXE converter, proxy manager, bytecode viewer, and a full automation toolkit — all inside one HWID-locked, antivirus-safe executable. This is not a hobby IDE. This is a weapon.
+      </p>
+
+      <div class="ide-cta-row fade-up">
+        <a href="https://mdrabiul.gumroad.com/l/uzrjim" target="_blank" class="ide-btn-main">
+          <span>🛒 Buy on Gumroad →</span>
+        </a>
+        <a href="https://www.youtube.com/@RevForgeGlobal" target="_blank" class="ide-btn-yt">
+          ▶ Watch Demo
+        </a>
+      </div>
+    </div>
+
+    <!-- RIGHT: CODE MOCKUP -->
+    <div class="ide-mockup fade-up">
+      <div class="ide-floating-badge">✦ AI Assistant Active</div>
+      <div class="ide-mockup-window">
+        <div class="ide-mockup-bar">
+          <div class="ide-mockup-dot" style="background:#FF5F57"></div>
+          <div class="ide-mockup-dot" style="background:#FFBD2E"></div>
+          <div class="ide-mockup-dot" style="background:#28C840"></div>
+          <div class="ide-mockup-title">RevForge IDE V15 — main.py</div>
+        </div>
+        <div class="ide-mockup-tabs">
+          <div class="ide-tab active">main.py</div>
+          <div class="ide-tab">lead_engine.py</div>
+          <div class="ide-tab">ai_core.py</div>
+          <div class="ide-tab">proxy_mgr.py</div>
+        </div>
+        <div class="ide-code">
+<span class="c-comment"># RevForge IDE V15 — AI Core Module</span>
+<span class="c-keyword">import</span> <span class="c-normal">revforge_ai</span> <span class="c-keyword">as</span> <span class="c-normal">rf</span>
+<span class="c-keyword">from</span> <span class="c-normal">revforge_ide</span> <span class="c-keyword">import</span> <span class="c-func">AIAssistant</span><span class="c-normal">, </span><span class="c-func">ExeConverter</span>
+
+<span class="c-comment"># Initialize multi-model AI assistant</span>
+<span class="c-var">ai</span> <span class="c-normal">= </span><span class="c-func">AIAssistant</span><span class="c-normal">(</span>
+    <span class="c-normal">model=</span><span class="c-string">"claude-sonnet"</span><span class="c-normal">,</span>
+    <span class="c-normal">context=</span><span class="c-string">"python-dev"</span>
+<span class="c-normal">)</span>
+
+<span class="c-keyword">def</span> <span class="c-func">build_and_ship</span><span class="c-normal">(</span><span class="c-var">project_path</span><span class="c-normal">):</span>
+    <span class="c-var">result</span> <span class="c-normal">= </span><span class="c-var">ai</span><span class="c-normal">.</span><span class="c-func">review_code</span><span class="c-normal">(</span><span class="c-var">project_path</span><span class="c-normal">)</span>
+    <span class="c-var">exe</span> <span class="c-normal">= </span><span class="c-func">ExeConverter</span><span class="c-normal">.</span><span class="c-func">compile</span><span class="c-normal">(</span>
+        <span class="c-var">result</span><span class="c-normal">,</span>
+        <span class="c-normal">engine=</span><span class="c-string">"nuitka"</span><span class="c-normal">,</span>
+        <span class="c-normal">av_safe=</span><span class="c-keyword">True</span>
+    <span class="c-normal">)</span>
+    <span class="c-keyword">return</span> <span class="c-var">exe</span>
+        </div>
+        <div class="ide-mockup-status">
+          <div class="ide-status-item">
+            <div class="ide-status-dot" style="background:var(--green)"></div> AI Ready
+          </div>
+          <div class="ide-status-item">
+            <div class="ide-status-dot" style="background:var(--gold)"></div> Python 3.12
+          </div>
+          <div class="ide-status-item">
+            <div class="ide-status-dot" style="background:var(--blue)"></div> HWID: Locked
+          </div>
+          <div class="ide-status-item">UTF-8</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- IDE FEATURES GRID -->
+  <div style="padding: 0 60px 120px; position:relative; z-index:1;">
+    <div class="section-label fade-up" style="margin-bottom:40px;">What's Inside V15</div>
+    <div class="ide-features-grid" style="grid-template-columns: repeat(4,1fr);">
+      <div class="ide-feature-item fade-up">
+        <div class="ide-feature-icon">🤖</div>
+        <div class="ide-feature-name">AI Code Assistant</div>
+        <div class="ide-feature-desc">Multi-model AI (Claude, GPT, Gemini) built directly into the editor. Auto-complete, debug, and explain code inline.</div>
+      </div>
+      <div class="ide-feature-item fade-up">
+        <div class="ide-feature-icon">⚙️</div>
+        <div class="ide-feature-name">EXE Converter</div>
+        <div class="ide-feature-desc">Convert any Python script to an antivirus-safe Windows EXE via Nuitka — one click, zero config.</div>
+      </div>
+      <div class="ide-feature-item fade-up">
+        <div class="ide-feature-icon">🔐</div>
+        <div class="ide-feature-name">HWID Lock</div>
+        <div class="ide-feature-desc">Your license binds to your PC. Zero piracy, zero sharing. Your tool, your edge.</div>
+      </div>
+      <div class="ide-feature-item fade-up">
+        <div class="ide-feature-icon">🌐</div>
+        <div class="ide-feature-name">Proxy Manager</div>
+        <div class="ide-feature-desc">Built-in rotating proxy management for scraping and automation workflows.</div>
+      </div>
+      <div class="ide-feature-item fade-up">
+        <div class="ide-feature-icon">🔭</div>
+        <div class="ide-feature-name">Bytecode Viewer</div>
+        <div class="ide-feature-desc">Inspect Python bytecode and compiled output directly — for those who go deep.</div>
+      </div>
+      <div class="ide-feature-item fade-up">
+        <div class="ide-feature-icon">📦</div>
+        <div class="ide-feature-name">Package Manager</div>
+        <div class="ide-feature-desc">One-click pip installs with dependency conflict resolution built in.</div>
+      </div>
+      <div class="ide-feature-item fade-up">
+        <div class="ide-feature-icon">🚀</div>
+        <div class="ide-feature-name">Automation Toolkit</div>
+        <div class="ide-feature-desc">Pre-built templates for scraping, GUI automation, data pipelines, and API clients.</div>
+      </div>
+      <div class="ide-feature-item fade-up">
+        <div class="ide-feature-icon">🛡️</div>
+        <div class="ide-feature-name">AV-Safe Output</div>
+        <div class="ide-feature-desc">Every compiled EXE passes Windows Defender and major AV scanners — clean, every time.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-image fade-up">
+    <img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=900&q=90" alt="RevForge Software Development">
+    <div class="about-image-frame"></div>
+    <div class="about-image-tag">// Est. 2024 — RevForge Global · Dhaka, BD</div>
+  </div>
+  <div class="about-text">
+    <div class="section-label fade-up">About RevForge</div>
+    <h2 class="section-title fade-up">Built for <em>those who build</em> empires.</h2>
+    <p class="fade-up">RevForge Global engineers elite Windows software tools that eliminate friction from your workflow. Every product is forged with precision — antivirus-safe, license-locked, AI-powered, and ready to deploy.</p>
+    <p class="fade-up">We don't ship demos. We ship weapons.</p>
+    <div class="about-features fade-up">
+      <div class="about-feature">
+        <div class="about-feature-title">AI-Powered</div>
+        <div class="about-feature-text">Multi-model AI integrated at the core of every product</div>
+      </div>
+      <div class="about-feature">
+        <div class="about-feature-title">AV-Safe</div>
+        <div class="about-feature-text">Compiled via Nuitka — never flagged by antivirus</div>
+      </div>
+      <div class="about-feature">
+        <div class="about-feature-title">HWID Lock</div>
+        <div class="about-feature-text">1-PC binding, zero piracy tolerance</div>
+      </div>
+      <div class="about-feature">
+        <div class="about-feature-title">Battle-Tested</div>
+        <div class="about-feature-text">500+ active licenses, zero refunds</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ALL PRODUCTS -->
+<section class="products" id="products">
+  <div class="products-header fade-up">
+    <div>
+      <div class="section-label">Our Arsenal</div>
+      <h2 class="section-title">Five <em>elite</em> tools.<br>One ecosystem.</h2>
+    </div>
+    <div class="products-header-right">Each product is a complete, standalone weapon engineered for maximum output.</div>
+  </div>
+
+  <div class="products-grid">
+    <!-- FEATURED: IDE V15 -->
+    <div class="product-card product-featured fade-up">
+      <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=900&q=85" alt="RevForge IDE V15" class="product-card-img">
+      <div class="product-card-hover-overlay"></div>
+      <div class="product-card-body">
+        <div class="product-status live"><div class="product-status-dot"></div> Live</div>
+        <div class="product-name">RevForge IDE V15</div>
+        <div class="product-desc">AI-powered Python IDE for Windows with EXE converter, proxy manager, bytecode viewer, and multi-model AI assistant. The only IDE built for operators who ship.</div>
+        <div class="product-featured-features">
+          <span class="product-pill ai">🤖 AI Assistant</span>
+          <span class="product-pill">EXE Converter</span>
+          <span class="product-pill">HWID Lock</span>
+          <span class="product-pill">AV-Safe</span>
+          <span class="product-pill">Proxy Manager</span>
+        </div>
+        <div class="product-cta-row">
+          <a href="https://mdrabiul.gumroad.com/l/uzrjim" target="_blank" class="product-cta">Buy on Gumroad →</a>
+          <a href="https://www.youtube.com/@RevForgeGlobal" target="_blank" class="product-cta ghost">▶ Watch Demo</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Goliath Lead Bot -->
+    <div class="product-card fade-up">
+      <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=700&q=85" alt="Goliath Lead Bot Pro" class="product-card-img">
+      <div class="product-card-hover-overlay"></div>
+      <div class="product-card-body">
+        <div class="product-status live"><div class="product-status-dot"></div> Live</div>
+        <div class="product-name">Goliath Lead Bot Pro</div>
+        <div class="product-desc">Scrape, qualify, and export 10,000+ leads daily. Multi-platform. Fully automated. Zero lifting required.</div>
+        <a href="https://mdrabiul.gumroad.com/l/uzrjim" target="_blank" class="product-cta">Follow Us &amp; Get Access →</a>
+      </div>
+    </div>
+
+    <!-- LinkedIn Tool -->
+    <div class="product-card fade-up">
+      <img src="https://images.unsplash.com/photo-1611944212129-29977ae1398c?w=700&q=85" alt="LinkedIn Automation Tool" class="product-card-img">
+      <div class="product-card-hover-overlay"></div>
+      <div class="product-card-body">
+        <div class="product-status live"><div class="product-status-dot"></div> Live</div>
+        <div class="product-name">LinkedIn Automation Tool</div>
+        <div class="product-desc">Mass outreach, connection requests, and follow-up sequences — fully automated with human-safe behaviour patterns.</div>
+        <a href="https://mdrabiul.gumroad.com/l/uzrjim" target="_blank" class="product-cta">Get Access →</a>
+      </div>
+    </div>
+
+    <!-- Agency Dashboard -->
+    <div class="product-card fade-up">
+      <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=700&q=85" alt="Agency Dashboard" class="product-card-img">
+      <div class="product-card-hover-overlay"></div>
+      <div class="product-card-body">
+        <div class="product-status live"><div class="product-status-dot"></div> Live</div>
+        <div class="product-name">Agency Dashboard</div>
+        <div class="product-desc">Centralized client management, KPI tracking, and report generation for agency operators running multiple accounts.</div>
+        <a href="https://mdrabiul.gumroad.com/l/uzrjim" target="_blank" class="product-cta">Get Access →</a>
+      </div>
+    </div>
+
+    <!-- Revenue Forecaster -->
+    <div class="product-card fade-up">
+      <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=700&q=85" alt="Revenue Forecasting Tool" class="product-card-img">
+      <div class="product-card-hover-overlay"></div>
+      <div class="product-card-body">
+        <div class="product-status live"><div class="product-status-dot"></div> Live</div>
+        <div class="product-name">Revenue Forecasting Tool</div>
+        <div class="product-desc">AI-powered financial projections, pipeline modeling, and revenue scenarios — built for serious operators.</div>
+        <a href="https://mdrabiul.gumroad.com/l/uzrjim" target="_blank" class="product-cta">Get Access →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST -->
+<div class="trust fade-up">
+  <div class="trust-title">Trusted by operators across</div>
+  <div class="trust-logos">
+    <div class="trust-logo">Bangladesh</div>
+    <div class="trust-logo">India</div>
+    <div class="trust-logo">UAE</div>
+    <div class="trust-logo">UK</div>
+    <div class="trust-logo">USA</div>
+    <div class="trust-logo">Canada</div>
+    <div class="trust-logo">Australia</div>
+  </div>
+</div>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="testimonials">
+  <div class="testimonials-bg"></div>
+  <div class="testimonials-content">
+    <div class="section-label fade-up">Client Stories</div>
+    <h2 class="section-title fade-up">What operators say<br>about <em>RevForge.</em></h2>
+    <div class="testimonials-grid">
+      <div class="testimonial-card fade-up">
+        <div class="stars">★★★★★</div>
+        <div class="testimonial-text">The Goliath Lead Bot saved my agency 30+ hours per week. Leads pour in automatically and the HWID lock means I'm the only one using my license. Worth every taka.</div>
+        <div class="testimonial-client">
+          <div class="testimonial-avatar"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80" alt="Rahim"></div>
+          <div>
+            <div class="testimonial-name">Rahim Chowdhury</div>
+            <div class="testimonial-role">Agency Owner, Dhaka</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card fade-up">
+        <div class="stars">★★★★★</div>
+        <div class="testimonial-text">The AI assistant in IDE V15 is insane. It catches bugs before I run the code and the EXE converter means I ship Windows tools in minutes. Nothing else comes close.</div>
+        <div class="testimonial-client">
+          <div class="testimonial-avatar"><img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&q=80" alt="Aryan"></div>
+          <div>
+            <div class="testimonial-name">Aryan Mehta</div>
+            <div class="testimonial-role">Freelance Dev, Mumbai</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card fade-up">
+        <div class="stars">★★★★★</div>
+        <div class="testimonial-text">Bought the lifetime key. Best investment I made this year. RevForge tools are antivirus-safe, they actually work, and the support is surprisingly fast for a small team.</div>
+        <div class="testimonial-client">
+          <div class="testimonial-avatar"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&q=80" alt="James"></div>
+          <div>
+            <div class="testimonial-name">James Thornton</div>
+            <div class="testimonial-role">SaaS Operator, London</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card fade-up">
+        <div class="stars">★★★★★</div>
+        <div class="testimonial-text">I run a lead gen agency and these tools have become the backbone of my operation. Clean, fast, and no antivirus issues — which is rare for Windows automation software.</div>
+        <div class="testimonial-client">
+          <div class="testimonial-avatar"><img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=100&q=80" alt="Sara"></div>
+          <div>
+            <div class="testimonial-name">Sara Al-Rashid</div>
+            <div class="testimonial-role">Lead Gen Agency, Dubai</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card fade-up">
+        <div class="stars">★★★★★</div>
+        <div class="testimonial-text">RevForge is the only software house I've seen in Bangladesh building at this quality level. The product design, licensing system, and delivery is world-class.</div>
+        <div class="testimonial-client">
+          <div class="testimonial-avatar"><img src="https://images.unsplash.com/photo-1566492031773-4f4e44671857?w=100&q=80" alt="Tanvir"></div>
+          <div>
+            <div class="testimonial-name">Tanvir Islam</div>
+            <div class="testimonial-role">Tech Entrepreneur, Chittagong</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card fade-up">
+        <div class="stars">★★★★★</div>
+        <div class="testimonial-text">Stopped using cracked tools the moment I found RevForge. Legit, licensed, and actually better. The yearly plan is ridiculously affordable for what you get.</div>
+        <div class="testimonial-client">
+          <div class="testimonial-avatar"><img src="https://images.unsplash.com/photo-1542178243-bc20204b769f?w=100&q=80" alt="Marcus"></div>
+          <div>
+            <div class="testimonial-name">Marcus Williams</div>
+            <div class="testimonial-role">Digital Marketer, Toronto</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+
+<section class="contact-section" id="contact">
+  <div class="contact-glow"></div>
+  <div class="contact-inner">
+    <div>
+      <div class="section-label fade-up">Get In Touch</div>
+      <h2 class="section-title fade-up">Talk to us.<br><em>We're real humans.</em></h2>
+      <p style="font-size:17px;font-weight:300;color:rgba(240,237,230,0.5);line-height:1.8;margin-bottom:48px;" class="fade-up">
+        Questions about licensing, custom builds, or partnership opportunities? Reach out on any channel — we respond fast.
+      </p>
+
+      <div class="contact-info-block fade-up">
+        <div class="contact-info-label">Main Website</div>
+        <a href="https://hellorabiul2-netizen.github.io/revforgeglobal1/" target="_blank" class="contact-info-val">RevForge Global — B2B Agency →</a>
+      </div>
+      <div class="contact-info-block fade-up">
+        <div class="contact-info-label">Email</div>
+        <a href="mailto:hellorabiul2@gmail.com" class="contact-info-val">hellorabiul2@gmail.com</a>
+      </div>
+      <div class="contact-info-block fade-up">
+        <div class="contact-info-label">WhatsApp / Telegram</div>
+        <a href="https://wa.me/8801350058446" target="_blank" class="contact-info-val phone">+880 1350 058 446</a>
+      </div>
+      <div class="contact-info-block fade-up">
+        <div class="contact-info-label">Buy Direct</div>
+        <a href="https://mdrabiul.gumroad.com/l/uzrjim" target="_blank" class="contact-info-val">mdrabiul.gumroad.com/l/uzrjim</a>
+      </div>
+    </div>
+
+    <div>
+      <div class="section-label fade-up">Follow RevForge</div>
+      <div class="social-grid fade-up">
+        <a href="https://www.youtube.com/@RevForgeGlobal" target="_blank" class="social-card yt">
+          <div class="social-icon">▶</div>
+          <div>
+            <div class="social-name">YouTube</div>
+            <div class="social-handle">@RevForgeGlobal</div>
+            <div class="social-slogan">▶ Follow &amp; Watch Now</div>
+          </div>
+        </a>
+        <a href="https://www.facebook.com/profile.php?id=61576694910092" target="_blank" class="social-card fb">
+          <div class="social-icon">f</div>
+          <div>
+            <div class="social-name">Facebook</div>
+            <div class="social-handle">RevForge Global</div>
+            <div class="social-slogan">👍 Follow Our Page</div>
+          </div>
+        </a>
+        <a href="https://www.linkedin.com/in/rabiul-hasan-7480303b8" target="_blank" class="social-card li">
+          <div class="social-icon">in</div>
+          <div>
+            <div class="social-name">LinkedIn</div>
+            <div class="social-handle">Rabiul Hasan</div>
+            <div class="social-slogan">🤝 Connect with Me</div>
+          </div>
+        </a>
+        <a href="https://wa.me/8801350058446" target="_blank" class="social-card wa">
+          <div class="social-icon">💬</div>
+          <div>
+            <div class="social-name">WhatsApp</div>
+            <div class="social-handle">+880 1350 058 446</div>
+            <div class="social-slogan">💬 Message Us Now</div>
+          </div>
+        </a>
+        <a href="https://t.me/+8801350058446" target="_blank" class="social-card tg">
+          <div class="social-icon">✈</div>
+          <div>
+            <div class="social-name">Telegram</div>
+            <div class="social-handle">+880 1350 058 446</div>
+            <div class="social-slogan">✈ Join Our Channel</div>
+          </div>
+        </a>
+        <a href="https://mdrabiul.gumroad.com/l/uzrjim" target="_blank" class="social-card">
+          <div class="social-icon">🛒</div>
+          <div>
+            <div class="social-name">Gumroad</div>
+            <div class="social-handle">mdrabiul</div>
+            <div class="social-slogan">🛒 Buy Now — Instant Key</div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- NEWSLETTER -->
+<section class="newsletter-section" id="newsletter">
+  <div class="newsletter-glow"></div>
+  <div class="newsletter-inner">
+    <div class="section-label fade-up" style="justify-content:center;">Stay in the Loop</div>
+    <h2 class="newsletter-title fade-up">
+      GET THE <span class="gold">EDGE</span><br>BEFORE EVERYONE ELSE.
+    </h2>
+    <p class="newsletter-sub fade-up">
+      New tools, exclusive discounts, and insider updates — delivered straight to your inbox. No spam. No filler. Just alpha.
+    </p>
+    <div class="newsletter-form fade-up">
+      <input type="email" class="newsletter-input" placeholder="your@email.com" id="nlEmail">
+      <button class="newsletter-submit" onclick="handleNewsletter()">Join Now →</button>
+    </div>
+    <div class="newsletter-note fade-up" id="nlMsg"></div>
+    <div class="newsletter-perks fade-up">
+      <div class="newsletter-perk"><span class="newsletter-perk-dot"></span> Early Access to New Tools</div>
+      <div class="newsletter-perk"><span class="newsletter-perk-dot"></span> Exclusive Subscriber Discounts</div>
+      <div class="newsletter-perk"><span class="newsletter-perk-dot"></span> Zero Spam. Unsubscribe Anytime</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-bg"></div>
+  <div class="cta-title fade-up">
+    STOP<br>
+    <span class="gold">WAITING.</span><br>
+    START FORGING.
+  </div>
+  <p class="cta-sub fade-up">Your key is delivered the moment you pay. No waiting. No manual approval.</p>
+  <div class="cta-actions fade-up">
+    <a href="https://mdrabiul.gumroad.com/l/uzrjim" target="_blank" class="btn-primary"><span>Buy IDE V15 on Gumroad →</span></a>
+    <a href="https://www.youtube.com/@RevForgeGlobal" target="_blank" class="btn-ghost">
+      Watch on YouTube
+      <svg width="16" height="10" viewBox="0 0 16 10" fill="none"><path d="M1 5h14M10 1l5 4-5 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-brand">Rev<span>Forge</span> Global</div>
+      <div class="footer-tagline">Elite AI-powered Windows software for operators who take their craft seriously.</div>
+      <div class="footer-socials">
+        <a href="https://www.youtube.com/@RevForgeGlobal" target="_blank" class="footer-social-link">YouTube</a>
+        <a href="https://www.facebook.com/profile.php?id=61576694910092" target="_blank" class="footer-social-link">Facebook</a>
+        <a href="https://www.linkedin.com/in/rabiul-hasan-7480303b8" target="_blank" class="footer-social-link">LinkedIn</a>
+        <a href="https://wa.me/8801350058446" target="_blank" class="footer-social-link">WhatsApp</a>
+        <a href="https://t.me/+8801350058446" target="_blank" class="footer-social-link">Telegram</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Products</div>
+      <ul class="footer-links">
+        <li><a href="#ide-v15">RevForge IDE V15</a></li>
+        <li><a href="#products">Goliath Lead Bot Pro</a></li>
+        <li><a href="#products">LinkedIn Automation Tool</a></li>
+        <li><a href="#products">Agency Dashboard</a></li>
+        <li><a href="#products">Revenue Forecaster</a></li>
+        <li><a href="#webbuilder">Website Building</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Company</div>
+      <ul class="footer-links">
+        <li><a href="https://hellorabiul2-netizen.github.io/revforgeglobal1/" target="_blank">🌐 Main Website (B2B Agency)</a></li>
+        <li><a href="#portfolio">Portfolio</a></li>
+        <li><a href="#about">About RevForge</a></li>
+        <li><a href="https://www.youtube.com/@RevForgeGlobal" target="_blank">YouTube Channel</a></li>
+        <li><a href="mailto:hellorabiul2@gmail.com">Contact Us</a></li>
+        <li><a href="https://mdrabiul.gumroad.com/l/uzrjim" target="_blank">Gumroad Store</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Legal</div>
+      <ul class="footer-links">
+        <li><a href="#legal">License Terms</a></li>
+        <li><a href="#legal">Refund Policy</a></li>
+        <li><a href="#legal">Privacy Policy</a></li>
+        <li><a href="#legal">HWID Reset</a></li>
+        <li><a href="#portfolio">Portfolio</a></li>
+    <li><a href="#webbuilder">Web Build</a></li>
+    <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2026 RevForge Global — Dhaka, Bangladesh — hellorabiul2@gmail.com</div>
+    <div class="footer-badges">
+      <div class="footer-badge ai">🤖 AI-Powered</div>
+      <div class="footer-badge">🔐 HWID Licensed</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = mx + 'px'; cursor.style.top = my + 'px';
+  });
+  function animRing() {
+    rx += (mx - rx) * 0.12; ry += (my - ry) * 0.12;
+    ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+    requestAnimationFrame(animRing);
+  }
+  animRing();
+  document.querySelectorAll('a, button').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      ring.style.transform = 'translate(-50%, -50%) scale(1.5)';
+      ring.style.borderColor = 'rgba(201,168,76,0.8)';
+    });
+    el.addEventListener('mouseleave', () => {
+      ring.style.transform = 'translate(-50%, -50%) scale(1)';
+      ring.style.borderColor = 'rgba(201,168,76,0.5)';
+    });
+  });
+
+  // Progress bar
+  const bar = document.getElementById('progressBar');
+  window.addEventListener('scroll', () => {
+    const pct = window.scrollY / (document.body.scrollHeight - window.innerHeight) * 100;
+    bar.style.width = pct + '%';
+  });
+
+  // Fade up
+  const fadeEls = document.querySelectorAll('.fade-up');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
+    });
+  }, { threshold: 0.08 });
+  fadeEls.forEach(el => obs.observe(el));
+
+  // IDE tab switching (mockup)
+  document.querySelectorAll('.ide-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.ide-tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+    });
+  });
+
+
+  // Newsletter
+  function handleNewsletter() {
+    const email = document.getElementById('nlEmail').value.trim();
+    const msg = document.getElementById('nlMsg');
+    if (!email || !email.includes('@')) {
+      msg.style.color = '#FF6B6B';
+      msg.textContent = '✕ Please enter a valid email address.';
+      return;
+    }
+    msg.style.color = 'var(--gold)';
+    msg.textContent = "✓ You're in! Welcome to the RevForge inner circle.";
+    document.getElementById('nlEmail').value = '';
+  }
+
+  // FAQ toggle
+  function toggleFaq(el) {
+    const item = el.parentElement;
+    const answer = item.querySelector('.faq-answer');
+    const isOpen = item.classList.contains('open');
+    // close all
+    document.querySelectorAll('.faq-item').forEach(i => {
+      i.classList.remove('open');
+      i.querySelector('.faq-answer').style.maxHeight = null;
+    });
+    if (!isOpen) {
+      item.classList.add('open');
+      answer.style.maxHeight = answer.scrollHeight + 'px';
+    }
+  }
+</script>
+</body>
+</html>
